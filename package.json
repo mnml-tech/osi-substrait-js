@@ -1,0 +1,48 @@
+{
+  "name": "osi-substrait-js",
+  "version": "0.2.0",
+  "description": "TypeScript types for Open Semantic Interchange (OSI) and Apache Arrow IPC helpers",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./arrow": {
+      "import": "./dist/arrow/index.js",
+      "types": "./dist/arrow/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && npx --yes tsx --test test/**/*.test.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "osi",
+    "semantic-layer",
+    "open-semantic-interchange",
+    "substrait",
+    "arrow",
+    "typescript"
+  ],
+  "license": "MIT OR Apache-2.0",
+  "devDependencies": {
+    "apache-arrow": "file:../arrow-js/targets/apache-arrow",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  },
+  "peerDependencies": {
+    "apache-arrow": ">=15.0.0"
+  },
+  "peerDependenciesMeta": {
+    "apache-arrow": {
+      "optional": true
+    }
+  }
+}
